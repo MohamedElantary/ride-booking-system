@@ -14,7 +14,7 @@
                 <!-- Logo -->
                 <a href="{{ route('dashboard') }}"
                    class="text-2xl font-bold text-green-500">
-                    Uber
+                    Wassal
                 </a>
 
                 <!-- Desktop Links -->

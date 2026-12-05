@@ -96,11 +96,15 @@
                                 Edit
                             </a>
 
-                            {{-- Chat --}}
-                            <a href="{{ route('chat.show', $trip->id) }}"
-                               class="text-green-600 hover:text-green-700">
-                                Chat
-                            </a>
+                        {{-- Chat يظهر فقط بعد وجود حجز مؤكد --}}
+                            @if ($trip->passengers->isNotEmpty())
+
+                                <a href="{{ route('chat.show', $trip->id) }}"
+                                class="text-green-600 hover:text-green-700 font-semibold">
+                                    Chat
+                                </a>
+
+                            @endif
 
                             <form action="{{ route('trips.destroy', $trip) }}" method="POST"
                                   onsubmit="return confirm('Delete this trip?')">

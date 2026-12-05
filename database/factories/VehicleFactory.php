@@ -49,3 +49,4 @@ class VehicleFactory extends Factory
         ]);
     }
 }
+

@@ -37,12 +37,12 @@ class Trip extends Model
 
         'price_per_seat',            // السعر لكل مقعد
 
-         // حالة الرحلة
-            // scheduled = مجدولة
-            // in_progress = بدأت
-            // completed = انتهت
-            // cancelled = أُلغيت
+
         'status',
+// scheduled = مجدولة
+// in_progress = بدأت
+// completed = انتهت
+// cancelled = أُلغيت
 
 
         'notes',             // ملاحظات إضافية

@@ -41,7 +41,8 @@ class VehicleWebTest extends TestCase
 
         $response->assertRedirect(route('vehicles.index'));
 
-        $this->assertDatabaseHas('vehicles', [
+        $this->assertDatabaseHas('vehicles',
+         [
             'user_id' => $user->id,
             'brand' => 'Toyota',
             'model' => 'Corolla',

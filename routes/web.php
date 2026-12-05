@@ -159,20 +159,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
 |--------------------------------------------------------------------------
 */
 
-Route::get(
-    '/payments/{tripPassenger}/pay',
-    [PaymentController::class, 'pay']
-)->name('payments.pay');
+Route::get('/payments/{tripPassenger}/pay',[PaymentController::class, 'pay'])->name('payments.pay');
 
-Route::post(
-    '/payments/{tripPassenger}/wallet',
-    [PaymentController::class, 'wallet']
-)->name('payments.wallet');
+Route::post('/payments/{tripPassenger}/wallet',[PaymentController::class, 'wallet'])->name('payments.wallet');
 
-Route::get(
-    '/payments/success',
-    [PaymentController::class, 'success']
-)->name('payments.success');
+Route::get( '/payments/success', [PaymentController::class, 'success'])->name('payments.success');
+
 });
 /*
 |--------------------------------------------------------------------------
@@ -180,12 +172,6 @@ Route::get(
 |--------------------------------------------------------------------------
 */
 
-Route::get(
-    '/payments/callback',
-    [PaymentController::class, 'callback']
-)->name('payments.callback');
+Route::get('/payments/callback',[PaymentController::class, 'callback'])->name('payments.callback');
 
-Route::post(
-    '/payments/webhook',
-    [PaymentController::class, 'webhook']
-)->name('payments.webhook');
+Route::post('/payments/webhook',[PaymentController::class, 'webhook'])->name('payments.webhook');

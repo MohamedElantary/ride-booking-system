@@ -129,7 +129,7 @@ public function payWithWallet( TripPassenger $tripPassenger, $user, string $phon
     return $response->json();
 }
 
-public function wallet(TripPassenger $tripPassenger, string $phone)
+public function payWallet(TripPassenger $tripPassenger, string $phone)
 {
     return $this->payWithWallet(
         $tripPassenger,

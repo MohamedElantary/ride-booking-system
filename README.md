@@ -1,59 +1,87 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Wassal — Ride-Sharing Platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A full ride-sharing platform built with Laravel 12: passengers request rides, drivers publish trips and get matched, and an admin panel runs the operation. Includes a REST API secured with Sanctum and real-time updates over WebSockets.
 
-## About Laravel
+> Personal project — built to production shape, not a tutorial clone.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**For passengers**
+- Register, log in and manage a profile
+- Create a trip request with pickup, destination and passenger count
+- Get matched to available trips and accept or reject a match
+- Track trip status and chat with the driver in real time
+- Pay through the Paymob payment gateway
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**For drivers**
+- Add and manage vehicles
+- Publish trips with route, seats and departure time
+- Receive and accept ride matches
+- See passengers on each trip
 
-## Learning Laravel
+**Admin panel (Filament)**
+- Manage users, vehicles, trips and trip passengers
+- Stats overview and a revenue chart
+- Role-based access (admin / driver / passenger)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+**API**
+- `POST /api/register`, `POST /api/login`, `GET /api/me`, `POST /api/logout` (Sanctum tokens)
+- `apiResource /api/vehicle`, `/api/trip`, `/api/trips-requests`
+- `POST /api/trip-requests/{tripRequest}/matches/generate` — build candidate matches
+- `POST /api/trip-requests/{tripRequest}/matches/{rideMatch}/accept` and `/reject`
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Tech stack
 
-## Laravel Sponsors
+| Layer | Tools |
+| --- | --- |
+| Backend | PHP 8.2, Laravel 12 |
+| Auth | Laravel Breeze (web), Laravel Sanctum (API) |
+| Admin | Filament 5 |
+| Database | MySQL |
+| Real time | Pusher (broadcast events: match created, match accepted, message sent) |
+| Payments | Paymob |
+| Frontend | Blade, Tailwind CSS |
+| Tests | Pest |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Getting started
 
-### Premium Partners
+```bash
+git clone https://github.com/MohamedElantary/ride-booking-system.git
+cd ride-booking-system
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+composer install
+cp .env.example .env
+php artisan key:generate
 
-## Contributing
+# set your database in .env, then
+php artisan migrate --seed
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+npm install && npm run dev
+php artisan serve
+```
 
-## Code of Conduct
+Add your Pusher credentials and Paymob keys to `.env` to enable real-time updates and payments.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Project structure
 
-## Security Vulnerabilities
+```
+app/
+├── Enums/Role.php              # admin / driver / passenger
+├── Events/                     # MatchCreated, MatchAccepted, MessageSent
+├── Filament/                   # admin resources and dashboard widgets
+├── Http/Controllers/Api/       # Sanctum-protected API
+├── Http/Controllers/Web/       # web flows: trips, matching, chat, payments
+├── Models/
+└── Services/PaymobService.php  # payment gateway integration
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Screenshots
 
-## License
+<!-- Add 3-5 screenshots here: the trip list, a match in progress, the chat, and the admin dashboard.
+     Drag the images into the GitHub editor and they upload automatically. -->
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## What I would improve next
+
+- Live driver location on a map
+- Automated test coverage for the matching and payment flows
+- Trip cancellation and refund handling

@@ -17,13 +17,20 @@ class TripController extends Controller
         protected TripRepositoryInterface $tripRepository,
         protected VehicleRepositoryInterface $vehicleRepository,
     ) {}
+public function index(): View
+{
+    $trips = $this->tripRepository->paginateByDriver(auth()->id());
 
-    public function index(): View
-    {
-        $trips = $this->tripRepository->paginateByDriver(auth()->id());
-
-        return view('trips.index', compact('trips'));
+    foreach ($trips as $trip) {
+        $trip->load([
+            'passengers' => function ($query) {
+                $query->where('status', 'confirmed');
+            }
+        ]);
     }
+
+    return view('trips.index', compact('trips'));
+}
 
     public function create(): View
     {

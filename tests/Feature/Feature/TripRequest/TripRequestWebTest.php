@@ -43,7 +43,8 @@ class TripRequestWebTest extends TestCase
 
         $response->assertRedirect(route('trip-requests.index'));
 
-        $this->assertDatabaseHas('trip_requests', [
+        $this->assertDatabaseHas('trip_requests',
+         [
             'rider_id' => $user->id,
             'start_address' => 'Nasr City',
             'end_address' => 'Maadi',

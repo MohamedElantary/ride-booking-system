@@ -14,18 +14,18 @@ class VehicleApiTest extends TestCase
     /**
      * اختبار عرض المركبات عبر API
      */
-    public function test_authenticated_user_can_get_his_vehicles_via_api(): void
-    {
-        $user = User::factory()->driver()->create();
+        public function test_authenticated_user_can_get_his_vehicles_via_api(): void
+        {
+            $user = User::factory()->driver()->create();
 
-        Vehicle::factory()->count(2)->create([
-            'user_id' => $user->id,
-        ]);
+            Vehicle::factory()->count(2)->create([
+                'user_id' => $user->id,
+            ]);
 
-        $response = $this->actingAs($user, 'sanctum')->getJson('/api/vehicles');
+            $response = $this->actingAs($user, 'sanctum')->getJson('/api/vehicles');
 
-        $response->assertOk();
-    }
+            $response->assertOk();
+        }
 
     /**
      * اختبار إنشاء مركبة عبر API
@@ -34,7 +34,8 @@ class VehicleApiTest extends TestCase
     {
         $user = User::factory()->driver()->create();
 
-        $response = $this->actingAs($user, 'sanctum')->postJson('/api/vehicles', [
+        $response = $this->actingAs($user, 'sanctum')->postJson('/api/vehicles',
+        [
             'brand' => 'Nissan',
             'model' => 'Sunny',
             'color' => 'Silver',
@@ -55,7 +56,8 @@ class VehicleApiTest extends TestCase
                 ],
             ]);
 
-        $this->assertDatabaseHas('vehicles', [
+        $this->assertDatabaseHas('vehicles',
+         [
             'user_id' => $user->id,
             'plate_number' => 'XYZ-7788',
         ]);

@@ -68,7 +68,7 @@ public function pay(TripPassenger $tripPassenger)
         'phone' => ['required', 'regex:/^01[0125][0-9]{8}$/'],
     ]);
 
-    $response = $this->paymobService->wallet(
+    $response = $this->paymobService->payWallet(
         $tripPassenger,
         $request->phone
     );
