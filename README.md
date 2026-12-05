@@ -1,4 +1,4 @@
-# Wassal — Ride-Sharing Platform
+# Wassal — Ride-Sharing Platform 
 
 A full ride-sharing platform built with Laravel 12: passengers request rides, drivers publish trips and get matched, and an admin panel runs the operation. Includes a REST API secured with Sanctum and real-time updates over WebSockets.
 
